@@ -24,7 +24,7 @@ There are examples without loops and parallel arcs in all cases. The proofs are 
 - New: both programs give n colours for the digraph of Theorem 1 for n = 3, 4, 5, 6, and the chromatic numbers 3, 4, 5 for the digraphs made from C_5, K_4, K_5. `extra.py` checks the 8-arc example, and the version of Theorem 3 without deficient vertices (K_3 by both programs, the others by program B only).
 - `fig6.py` checks the transcription of Figure 6 and, by program B only, a counterexample to Conjecture 1 without loops, parallel arcs and 2-cycles.
 
-Run: `python3 -I progA.py`, `python3 -I progB.py`, `python3 -I extra.py`, `python3 -I fig6.py` (the last three need the `z3` command).
+Run: `./run.sh progA`, `./run.sh progB`, `./run.sh extra`, `./run.sh fig6` (the last three need the `z3` command). The script fails if a value differs from the expected one.
 
 ## Not settled
 
