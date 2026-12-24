@@ -1,0 +1,20 @@
+name: check
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        prog: [progA, progB, extra, fig6]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq z3
+          python3 -I ${{ matrix.prog }}.py | tee out.txt
+          if grep -q MISMATCH out.txt; then exit 1; fi
+      - if: matrix.prog == 'progA' || matrix.prog == 'progB'
+        run: grep -q '^mismatches 0$' out.txt
+      - if: matrix.prog == 'fig6'
+        run: grep -q 'source arc in a class. False' out.txt
